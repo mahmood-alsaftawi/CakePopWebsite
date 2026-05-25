@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cake Pops by Bushra</title>
+    <style>
+        :root {
+            /* Soft, bakery-themed color palette with a bit more vibrancy */
+            --primary: #FFB6C1; /* Light Pink */
+            --secondary: #FFF0F5; /* Lavender Blush */
+            --accent: #FFDAB9; /* Peach Puff */
+            --text-dark: #333333;
+            --white: #FFFFFF;
+            /* Animation timing */
+            --fade-in-time: 1.2s;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--secondary);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            overflow-x: hidden; 
+        }
+
+        /* --- Animations --- */
+        @keyframes fade-in {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes subtle-bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-5px); }
+            60% { transform: translateY(-3px); }
+        }
+
+        .container, .section {
+            animation: fade-in var(--fade-in-time) ease-out forwards;
+            opacity: 0; 
+        }
+
+        #menu { animation-delay: 0.3s; }
+        #payment { animation-delay: 0.6s; }
+        #order { animation-delay: 0.9s; }
+
+        /* --- Header & Hero --- */
+        header {
+            background-color: var(--primary);
+            color: var(--white);
+            text-align: center;
+            padding: 4rem 1rem;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            /* -- PLACEHOLDER FOR HERO IMAGE -- */
+            background-image: url('path/to/your/cake-pops-header.jpg'); 
+            background-size: cover;
+            background-position: center;
+            opacity: 0.3; 
+            z-index: -1;
+        }
+
+        /* --- Logo Styling --- */
+        .logo {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%; /* Makes the logo perfectly round */
+            border: 4px solid var(--white);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            margin-bottom: 1.5rem;
+            animation: fade-in calc(var(--fade-in-time) * 0.5) ease-out forwards;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background-color: var(--white); /* In case your logo has a transparent background */
+        }
+
+        .logo:hover {
+            transform: rotate(5deg) scale(1.05); /* Playful tilt on hover */
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3rem;
+            letter-spacing: 2px;
+            animation: fade-in calc(var(--fade-in-time) * 0.7) ease-out forwards;
+        }
+
+        header p {
+            font-size: 1.4rem;
+            margin-top: 0.5rem;
+            animation: fade-in var(--fade-in-time) ease-out forwards;
+        }
+
+        /* --- Main Content --- */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .section {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 6px 10px rgba(0,0,0,0.07);
+        }
+
+        h2 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 0.7rem;
+            font-size: 2.2rem;
+        }
+
+        /* --- Menu Grid & Images --- */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .menu-item {
+            text-align: center;
+            padding: 2rem;
+            border: 1px solid var(--accent);
+            border-radius: 12px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .menu-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+        }
+
+        .menu-image {
+            width: 100%;
+            height: 180px; 
+            object-fit: cover; 
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            background-color: var(--secondary);
+            display: block;
+        }
+
+        .price {
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-top: auto; 
+            padding-top: 1rem;
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            display: inline-block;
+            background-color: #25D366; 
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-top: 1rem;
+            text-align: center;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            animation: pulse 0.5s ease-in-out infinite;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-ig {
+            background-color: #E1306C; 
+        }
+
+        /* --- Form Styling --- */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        button[type="submit"] {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 1.2rem;
+            font-size: 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: opacity 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        button[type="submit"]:hover {
+            opacity: 0.9;
+            box-shadow: 0 6px 10px rgba(0,0,0,0.15);
+            animation: subtle-bounce 0.5s ease;
+        }
+
+        button[type="submit"]:active {
+            transform: scale(0.98);
+        }
+
+        /* --- Payment Buttons --- */
+        .payments-container {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .pay-btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+            text-align: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Hover animation for clickable links */
+        a.pay-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        a.pay-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Brand Colors */
+        .venmo-btn {
+            background-color: #008CFF; /* Venmo Blue */
+        }
+
+        .cashapp-btn {
+            background-color: #00D632; /* Cash App Green */
+            color: #000; /* Black text for better contrast on bright green */
+        }
+
+        .zelle-btn {
+            background-color: #7411E2; /* Zelle Purple */
+            cursor: default; /* Tells the user it's not a clickable link */
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #777;
+            border-top: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <!-- PLACEHOLDER FOR LOGO -->
+        <img src="path/to/your/logo.png" alt="Cake Pops by Bushra Logo" class="logo">
+        
+        <h1>Cake Pops by Bushra</h1>
+        <p>Custom, handcrafted cake pops for all occasions</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Menu Section -->
+        <div class="section" id="menu">
+            <h2>Our Menu</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img src="path/to/your/classic-pops.jpg" alt="Classic Dozen Cake Pops with simple drizzle" class="menu-image">
+                    <h3>Classic Dozen</h3>
+                    <p>Chocolate, Vanilla, or Red Velvet with simple drizzle.</p>
+                    <div class="price">$30</div>
+                </div>
+                <div class="menu-item">
+                    <img src="path/to/your/custom-pops.jpg" alt="Custom Dozen Cake Pops with colorful theme" class="menu-image">
+                    <h3>Custom Dozen</h3>
+                    <p>Custom colors, themes, and basic fondant details.</p>
+                    <div class="price">$45</div>
+                </div>
+                <div class="menu-item">
+                    <img src="path/to/your/premium-pops.jpg" alt="Premium Dozen Cake Pops intricate design" class="menu-image">
+                    <h3>Premium Dozen</h3>
+                    <p>Intricate designs, metallics, and character shapes.</p>
+                    <div class="price">$60+</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment & Contact Section -->
+        <div class="section" id="payment">
+            <h2>Payment & Contact</h2>
+            <p>I currently accept payments via Venmo, Cash App, and Zelle. Once you submit a request, I will reach out to confirm details.</p>
+            
+            <div class="payments-container">
+                <!-- Venmo Direct Link -->
+                <!-- Replace 'YourVenmoHandle' (leave the /u/ part) -->
+                <a href="https://venmo.com/code?user_id=2575591224115200963&created=1779723378" target="_blank" class="pay-btn venmo-btn">
+                    Pay with Venmo
+                </a>
+
+                <!-- Cash App Direct Link -->
+                <!-- Replace '$YourCashTag' -->
+                <a href="https://cash.app/$BushraAlsaftawi" target="_blank" class="pay-btn cashapp-btn">
+                    Pay with Cash App
+                </a>
+
+                <!-- Zelle Info (Display Only) -->
+                <!-- Replace with your Zelle email or phone number -->
+                <div class="pay-btn zelle-btn">
+                    Zelle: cakepopsbybushra@gmail.com
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                <a href="https://wa.me/qr/EM5VJADTHONJC1" class="btn">Message on WhatsApp</a>
+                <a href="https://www.instagram.com/cakepops_by_bushra/" class="btn btn-ig">Follow on IG</a>
+            </div>
+        </div>
+
+        <!-- Order Form Section -->
+        <div class="section" id="order">
+            <h2>Request an Order</h2>
+            
+            <!-- Embedded Google Form -->
+            <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScvTKfq-eAbc1uAPaCbqtRxdrpC8SoqGiLESmq7J8aKyzmEVg/viewform?embedded=true"
+                        width="100%" height="100%" style="position: absolute; top: 0; left: 0; border: 0;"
+                        frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+            </div>
+            <p style="margin-top: 1rem; color: #555;">If the form does not load, <a href="https://docs.google.com/forms/d/e/1FAIpQLScvTKfq-eAbc1uAPaCbqtRxdrpC8SoqGiLESmq7J8aKyzmEVg/viewform" target="_blank" rel="noopener">open it in a new tab</a>.</p>
+
+        </div>
+
+    </div>
+
+    <footer>
+        &copy; 2026 Cake Pops by Bushra. All rights reserved.
+    </footer>
+
+</body>
+</html>
